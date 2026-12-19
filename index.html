@@ -213,6 +213,25 @@
       text-transform: uppercase;
     }
 
+    .wishlist-button {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 38px;
+      height: 38px;
+      border: 0;
+      border-radius: 50%;
+      background: var(--white);
+      color: var(--ink);
+      font-size: 21px;
+      cursor: pointer;
+      box-shadow: 0 5px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    .wishlist-button[aria-pressed="true"] {
+      color: var(--accent);
+    }
+
     .add-button {
       position: absolute;
       right: 12px;
@@ -340,6 +359,7 @@
           <div class="product-image">
             <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=800&q=85" alt="Woman wearing a neutral tailored jacket">
             <span class="badge">New</span>
+            <button class="wishlist-button" type="button" aria-label="Save Tailored Jacket to wishlist" aria-pressed="false" data-product="Tailored Jacket">♡</button>
             <button class="add-button" aria-label="Add tailored jacket to bag" data-product="Tailored Jacket">+</button>
           </div>
           <div class="product-meta">
@@ -354,6 +374,7 @@
         <article class="product-card">
           <div class="product-image">
             <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=800&q=85" alt="Woman in a casual cream outfit">
+            <button class="wishlist-button" type="button" aria-label="Save Relaxed Shirt to wishlist" aria-pressed="false" data-product="Relaxed Shirt">♡</button>
             <button class="add-button" aria-label="Add relaxed shirt to bag" data-product="Relaxed Shirt">+</button>
           </div>
           <div class="product-meta">
@@ -369,6 +390,7 @@
           <div class="product-image">
             <img src="https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=800&q=85" alt="Modern everyday clothing on a rack">
             <span class="badge">Best seller</span>
+            <button class="wishlist-button" type="button" aria-label="Save Everyday Trousers to wishlist" aria-pressed="false" data-product="Everyday Trousers">♡</button>
             <button class="add-button" aria-label="Add everyday trousers to bag" data-product="Everyday Trousers">+</button>
           </div>
           <div class="product-meta">
@@ -383,6 +405,7 @@
         <article class="product-card">
           <div class="product-image">
             <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=800&q=85" alt="Tan leather handbag">
+            <button class="wishlist-button" type="button" aria-label="Save Mini Leather Bag to wishlist" aria-pressed="false" data-product="Mini Leather Bag">♡</button>
             <button class="add-button" aria-label="Add mini leather bag to bag" data-product="Mini Leather Bag">+</button>
           </div>
           <div class="product-meta">
@@ -410,6 +433,22 @@
         count += 1;
         cartCount.textContent = count;
         toast.textContent = `${button.dataset.product} added to your bag`;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+      });
+    });
+
+    document.querySelectorAll(".wishlist-button").forEach((button) => {
+      button.addEventListener("click", () => {
+        const isSaved = button.getAttribute("aria-pressed") !== "true";
+        button.setAttribute("aria-pressed", String(isSaved));
+        button.textContent = isSaved ? "♥" : "♡";
+        button.setAttribute(
+          "aria-label",
+          `${isSaved ? "Remove" : "Save"} ${button.dataset.product} ${isSaved ? "from" : "to"} wishlist`
+        );
+        toast.textContent = `${button.dataset.product} ${isSaved ? "saved to" : "removed from"} your wishlist`;
         toast.classList.add("show");
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);

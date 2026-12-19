@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopverse - Modern Shopping</title>
+  <style>
+    :root {
+      --ink: #171717;
+      --muted: #77736e;
+      --cream: #f7f4ef;
+      --line: #e7e2da;
+      --accent: #ed6a4b;
+      --white: #ffffff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Inter, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--white);
+    }
+
+    .announcement {
+      height: 38px;
+      display: grid;
+      place-items: center;
+      background: var(--ink);
+      color: var(--white);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .nav {
+      height: 78px;
+      padding: 0 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .logo {
+      font-family: Georgia, serif;
+      font-size: 27px;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 34px;
+    }
+
+    .nav-links a,
+    .icon-button {
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 14px;
+      background: none;
+      border: 0;
+      cursor: pointer;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .cart-count {
+      display: inline-grid;
+      width: 19px;
+      height: 19px;
+      margin-left: 4px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--accent);
+      color: white;
+      font-size: 11px;
+    }
+
+    .hero {
+      min-height: 470px;
+      display: grid;
+      grid-template-columns: 48% 52%;
+      background: var(--cream);
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 70px 10%;
+    }
+
+    .eyebrow {
+      margin-bottom: 18px;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 520px;
+      margin: 0;
+      font-family: Georgia, serif;
+      font-size: clamp(48px, 6vw, 82px);
+      font-weight: 500;
+      line-height: 0.94;
+      letter-spacing: -0.055em;
+    }
+
+    .hero-copy p {
+      max-width: 430px;
+      margin: 24px 0 30px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .shop-button {
+      width: fit-content;
+      padding: 15px 24px;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: white;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      transition: 0.2s ease;
+    }
+
+    .shop-button:hover {
+      background: transparent;
+      color: var(--ink);
+    }
+
+    .hero-image {
+      min-height: 470px;
+      background:
+        linear-gradient(135deg, rgba(231, 201, 169, 0.08), rgba(87, 54, 35, 0.12)),
+        url("https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1400&q=85") center/cover;
+    }
+
+    .section {
+      padding: 70px 5%;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      margin-bottom: 28px;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-family: Georgia, serif;
+      font-size: 36px;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+    }
+
+    .section-heading a {
+      color: var(--ink);
+      font-size: 13px;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 5px;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .product-card {
+      min-width: 0;
+    }
+
+    .product-image {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background: #f1eee8;
+    }
+
+    .product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .product-card:hover img {
+      transform: scale(1.025);
+    }
+
+    .badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 7px 9px;
+      background: var(--white);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .add-button {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      width: 42px;
+      height: 42px;
+      border: 0;
+      border-radius: 50%;
+      background: var(--white);
+      color: var(--ink);
+      font-size: 23px;
+      cursor: pointer;
+      box-shadow: 0 5px 18px rgba(0, 0, 0, 0.12);
+      transition: 0.2s ease;
+    }
+
+    .add-button:hover {
+      background: var(--ink);
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    .product-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 14px;
+    }
+
+    .product-name {
+      font-size: 14px;
+      font-weight: 650;
+    }
+
+    .product-category {
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .price {
+      flex-shrink: 0;
+      font-size: 14px;
+      font-weight: 750;
+    }
+
+    .toast {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 10;
+      padding: 14px 18px;
+      border-radius: 4px;
+      background: var(--ink);
+      color: white;
+      font-size: 13px;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-copy { min-height: 420px; }
+      .hero-image { min-height: 380px; }
+      .products { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 520px) {
+      .announcement { font-size: 10px; }
+      .nav { height: 68px; }
+      .hero-copy { min-height: 390px; padding: 50px 7%; }
+      h1 { font-size: 52px; }
+      .section { padding: 50px 5%; }
+      .section-heading h2 { font-size: 30px; }
+      .products { gap: 12px; }
+      .product-meta { flex-direction: column; }
+      .price { margin-top: 2px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement">Free shipping on orders over $100</div>
+
+  <header class="nav">
+    <div class="logo">Shopverse</div>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#new">New arrivals</a>
+      <a href="#shop">Women</a>
+      <a href="#shop">Men</a>
+      <a href="#shop">Accessories</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-button" aria-label="Search">Search</button>
+      <button class="icon-button" aria-label="Shopping cart">Bag <span class="cart-count" id="cartCount">0</span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">The new collection</div>
+        <h1>Style for every story.</h1>
+        <p>Thoughtfully made essentials that feel current, comfortable, and entirely your own.</p>
+        <a class="shop-button" href="#new">Shop the collection</a>
+      </div>
+      <div class="hero-image" role="img" aria-label="Modern clothing store"></div>
+    </section>
+
+    <section class="section" id="new">
+      <div class="section-heading">
+        <h2>New arrivals</h2>
+        <a href="#shop">View all</a>
+      </div>
+
+      <div class="products" id="shop">
+        <article class="product-card">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=800&q=85" alt="Woman wearing a neutral tailored jacket">
+            <span class="badge">New</span>
+            <button class="add-button" aria-label="Add tailored jacket to bag" data-product="Tailored Jacket">+</button>
+          </div>
+          <div class="product-meta">
+            <div>
+              <div class="product-name">Tailored Jacket</div>
+              <div class="product-category">Outerwear</div>
+            </div>
+            <div class="price">$148</div>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=800&q=85" alt="Woman in a casual cream outfit">
+            <button class="add-button" aria-label="Add relaxed shirt to bag" data-product="Relaxed Shirt">+</button>
+          </div>
+          <div class="product-meta">
+            <div>
+              <div class="product-name">Relaxed Shirt</div>
+              <div class="product-category">Tops</div>
+            </div>
+            <div class="price">$86</div>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=800&q=85" alt="Modern everyday clothing on a rack">
+            <span class="badge">Best seller</span>
+            <button class="add-button" aria-label="Add everyday trousers to bag" data-product="Everyday Trousers">+</button>
+          </div>
+          <div class="product-meta">
+            <div>
+              <div class="product-name">Everyday Trousers</div>
+              <div class="product-category">Bottoms</div>
+            </div>
+            <div class="price">$112</div>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=800&q=85" alt="Tan leather handbag">
+            <button class="add-button" aria-label="Add mini leather bag to bag" data-product="Mini Leather Bag">+</button>
+          </div>
+          <div class="product-meta">
+            <div>
+              <div class="product-name">Mini Leather Bag</div>
+              <div class="product-category">Accessories</div>
+            </div>
+            <div class="price">$96</div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const cartCount = document.getElementById("cartCount");
+    const toast = document.getElementById("toast");
+    let count = 0;
+    let toastTimer;
+
+    document.querySelectorAll(".add-button").forEach((button) => {
+      button.addEventListener("click", () => {
+        count += 1;
+        cartCount.textContent = count;
+        toast.textContent = `${button.dataset.product} added to your bag`;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+      });
+    });
+  </script>
+</body>
+</html>
